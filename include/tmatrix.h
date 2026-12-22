@@ -56,6 +56,7 @@ public:
   ~TDynamicVector()
   {
       delete[] pMem;
+      pMem = nullptr;
   }
   TDynamicVector& operator=(const TDynamicVector& v)
   {
@@ -102,14 +103,14 @@ public:
   // индексация с контролем
   T& at(size_t ind)
   {
-      if (ind >= sz)
+      if (ind < 0 || ind >= sz)
           throw out_of_range("index out of range");
 
       return pMem[ind];
   }
   const T& at(size_t ind) const
   {
-      if (ind >= sz)
+      if (ind < 0 || ind >= sz)
           throw out_of_range("index out of range");
 
       return pMem[ind];
@@ -236,7 +237,7 @@ class TDynamicMatrix : private TDynamicVector<TDynamicVector<T>>
 public:
   TDynamicMatrix(size_t s = 1) : TDynamicVector<TDynamicVector<T>>(s)
   {
-      if (s > MAX_MATRIX_SIZE)
+      if (s == 0 || s > MAX_MATRIX_SIZE)
           throw out_of_range("wrong matrix size");
 
     for (size_t i = 0; i < sz; i++)
